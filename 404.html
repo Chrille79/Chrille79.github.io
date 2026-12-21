@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidan hittades inte — Chrille79 Games</title>
+  <script>
+    (function () {
+      const routes = {
+        cageball: 'CageBall',
+        transport: 'Transport',
+        boost: 'Boost',
+        brickout: 'Brickout',
+        orbit: 'Orbit',
+        bloom: 'bloom',
+        parallax: 'Parallax',
+        tictactoe: 'tictactoe',
+        llm: 'llm',
+        omino: 'omino',
+        glimmer: 'glimmer',
+        freecell: 'freecell.html',
+        'freecell.html': 'freecell.html',
+      };
+
+      const match = location.pathname.match(/^\/([^/]+)(\/.*)?$/);
+      if (!match) return;
+
+      const canonical = routes[match[1].toLowerCase()];
+      if (!canonical) return;
+
+      const rest = match[2] || '';
+      const target = canonical.endsWith('.html')
+        ? '/' + canonical
+        : '/' + canonical + (rest || '/');
+
+      if (target !== location.pathname) {
+        location.replace(target + location.search + location.hash);
+      }
+    })();
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #0a0020 0%, #1a0040 40%, #0d0030 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #e0d0ff;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: #fff;
+      text-shadow:
+        0 0 10px rgba(0, 255, 255, 0.8),
+        0 0 30px rgba(0, 255, 255, 0.4);
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: rgba(200, 180, 255, 0.8);
+      margin-bottom: 32px;
+    }
+
+    a {
+      display: inline-block;
+      padding: 12px 30px;
+      border: 1px solid #00e5ff;
+      border-radius: 8px;
+      color: #00e5ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.25s;
+    }
+
+    a:hover {
+      background: #00e5ff;
+      color: #0a0020;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+  <h1>404</h1>
+  <p>Sidan hittades inte.</p>
+  <a href="/">Tillbaka till spelen</a>
+</body>
+
+</html>
